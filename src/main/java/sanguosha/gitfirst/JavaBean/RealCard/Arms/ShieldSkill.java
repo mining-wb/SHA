@@ -1,4 +1,4 @@
-package com.JavaBean.RealCard.Arms;
+package sanguosha.gitfirst.JavaBean.RealCard.Arms;
 public class ShieldSkill {
     public static void Activate(int ID){
         //函数体

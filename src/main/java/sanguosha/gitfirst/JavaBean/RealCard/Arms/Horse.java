@@ -1,5 +1,6 @@
-package com.JavaBean.RealCard.Arms;
-import com.JavaBean.Card;
+package sanguosha.gitfirst.JavaBean.RealCard.Arms;
+
+import sanguosha.gitfirst.JavaBean.Card;
 
 public class Horse extends Card {
     private int ID;

@@ -1,12 +1,13 @@
-package com.JavaBean.Charactor;
+package sanguosha.gitfirst.JavaBean.Charactor;
 
 /*
 武将卡作为player的一个属性，提供hp和技能
 alive状态，card和equipment等是player自带，在此为方便运行先虚设
  */
 
-import com.JavaBean.Card;
-import com.JavaBean.CardColor;
+
+import sanguosha.gitfirst.JavaBean.Card;
+import sanguosha.gitfirst.JavaBean.CardColor;
 
 import java.util.ArrayList;
 

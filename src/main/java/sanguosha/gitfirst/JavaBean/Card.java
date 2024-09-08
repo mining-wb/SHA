@@ -1,4 +1,4 @@
-package com.JavaBean;
+package sanguosha.gitfirst.JavaBean;
 
 public  class Card {
     private String name;
@@ -16,4 +16,7 @@ public  class Card {
         return name;
     }
 
+    public CardColor getColor() {
+        return CardColor.DIAMOND;
+    }
 }

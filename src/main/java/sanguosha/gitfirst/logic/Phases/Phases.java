@@ -1,5 +1,5 @@
-package com.logic.Phases;
-import com.logic.Sanguosha.Player;
+package sanguosha.gitfirst.logic.Phases;
+import sanguosha.gitfirst.logic.Sanguosha.Player;
 
 import java.util.ArrayList;
 public class Phases {

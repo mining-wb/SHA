@@ -1,4 +1,4 @@
-package com.JavaBean.Charactor;
+package sanguosha.gitfirst.JavaBean.Charactor;
 
 public class ZhangFei extends Character {
 

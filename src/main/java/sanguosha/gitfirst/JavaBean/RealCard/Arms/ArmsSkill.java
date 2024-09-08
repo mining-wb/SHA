@@ -1,4 +1,4 @@
-package com.JavaBean.RealCard.Arms;
+package sanguosha.gitfirst.JavaBean.RealCard.Arms;
 
 public class ArmsSkill {
     public static void PutOn(int ID){

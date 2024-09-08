@@ -1,4 +1,4 @@
-package com.logic.Sanguosha;
+package sanguosha.gitfirst.logic.Sanguosha;
 
 import java.util.ArrayList;
 import java.util.Collections;

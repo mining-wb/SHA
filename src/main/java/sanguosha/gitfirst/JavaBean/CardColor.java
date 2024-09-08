@@ -1,4 +1,4 @@
-package com.JavaBean;
+package sanguosha.gitfirst.JavaBean;
 
 public enum CardColor {
     HEART("♥", 1), SPADE("♠", 2), DIAMOND("♦", 3), CLUB("♣", 4);// 红桃，黑桃，方块，梅花

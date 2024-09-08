@@ -1,6 +1,6 @@
-package com.logic.Phases;
+package sanguosha.gitfirst.logic.Phases;
 
-import com.logic.Sanguosha.Player;
+import sanguosha.gitfirst.logic.Sanguosha.Player;
 
 public class DoCardPhase extends Phase{
     @Override

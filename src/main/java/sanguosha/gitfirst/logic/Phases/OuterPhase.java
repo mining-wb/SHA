@@ -1,4 +1,4 @@
-package com.logic.Phases;
+package sanguosha.gitfirst.logic.Phases;
 
 public class OuterPhase extends Phase{
 

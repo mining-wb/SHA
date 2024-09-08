@@ -1,7 +1,8 @@
-package com.logic.Sanguosha;
+package sanguosha.gitfirst.logic.Sanguosha;
 
-import com.JavaBean.Card;
-import com.JavaBean.Charactor.Character;
+
+import sanguosha.gitfirst.JavaBean.Card;
+import sanguosha.gitfirst.JavaBean.Charactor.Character;
 
 import java.util.ArrayList;
 
@@ -29,6 +30,17 @@ public class Player {
     public int getOperationID() {
         return operationID;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public boolean isDead() {
+        return dead;
+    }
+
+    private boolean dead;
+    private String name;
 
     private int operationID;
     private int currentID;
@@ -281,6 +293,16 @@ public class Player {
 
     public String toString() {
         return "Player{id = " + id + ", nextId = " + nextId + ", maxHp = " + maxHp + ", nowHp = " + nowHp + ", playerCard = " + playerCard + ", identity = " + identity + ", weaponsslot = " + weaponsslot + ", column = " + column + ", minushorse = " + minushorse + ", pushhorse = " + pushhorse + ", character = " + character + ", isalive = " + isalive + "}";
+    }
+
+    public Player getPhases() {
+        return Player.this;
+    }
+
+    public void recoverHP() {
+    }
+
+    public void drawCards(int i) {
     }
 }
 

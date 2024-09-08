@@ -1,6 +1,6 @@
-package com.JavaBean.RealCard.Arms;
+package sanguosha.gitfirst.JavaBean.RealCard.Arms;
 
-import com.JavaBean.Card;
+import sanguosha.gitfirst.JavaBean.Card;
 
 public class ShieldCard extends Card {
     String name;

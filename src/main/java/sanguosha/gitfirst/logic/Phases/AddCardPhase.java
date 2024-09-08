@@ -1,7 +1,8 @@
-package com.logic.Phases;
+package sanguosha.gitfirst.logic.Phases;
 
-import com.logic.Sanguosha.Game;
-import com.logic.Sanguosha.Player;
+
+import sanguosha.gitfirst.logic.Sanguosha.Game;
+import sanguosha.gitfirst.logic.Sanguosha.Player;
 
 import java.util.ArrayList;
 
