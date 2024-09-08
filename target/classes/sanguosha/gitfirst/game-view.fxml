@@ -1,15 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="Lb" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/" fx:controller="sanguosha.gitfirst.GameView">
+<StackPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="1334.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sanguosha.gitfirst.GameView">
    <children>
-      <Label layoutX="140.0" layoutY="181.0" text="这里是三国杀的游戏界面">
-         <font>
-            <Font size="29.0" />
-         </font>
-      </Label>
+      <ImageView fx:id="backgroundImage" fitHeight="750.0" fitWidth="1334.0" pickOnBounds="true" preserveRatio="true" />
+      <AnchorPane fx:id="rootPane" prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <HBox fx:id="playerCard1" alignment="CENTER_LEFT" layoutX="26.0" layoutY="549.0" maxHeight="180.0" maxWidth="780.0" prefHeight="180.0" prefWidth="780.0">
+               <children>
+                  <ImageView fx:id="i1" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="i2" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="i3" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="i4" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="i5" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </HBox>
+            <HBox fx:id="skillBox" alignment="CENTER" layoutX="794.0" layoutY="615.0" prefHeight="47.0" prefWidth="200.0" spacing="5.0">
+               <children>
+                  <Label lineSpacing="5.0">
+                     <font>
+                        <Font name="LiSu" size="27.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="83.0" layoutY="20.0" text="清正">
+                     <font>
+                        <Font name="LiSu" size="27.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="110.0" layoutY="16.0" text="护驾">
+                     <font>
+                        <Font name="LiSu" size="27.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="115.0" layoutY="16.0" text="奸雄">
+                     <font>
+                        <Font name="LiSu" size="27.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <Label fx:id="tipLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="26.0" layoutY="489.0" lineSpacing="1.0" text="出牌阶段，请选择一张牌" textAlignment="CENTER">
+               <font>
+                  <Font name="LiSu" size="18.0" />
+               </font>
+            </Label>
+            <Label fx:id="cardNum" layoutX="871.0" layoutY="679.0" text="2/4">
+               <font>
+                  <Font name="Lucida Bright" size="18.0" />
+               </font>
+            </Label>
+            <StackPane fx:id="vertify" layoutX="416.0" layoutY="446.0" prefHeight="45.0" prefWidth="160.0">
+               <children>
+                  <Label fx:id="vertifyLabel" alignment="CENTER" prefHeight="51.0" prefWidth="165.0" style="-fx-background-color: DARKGREEN; -fx-border-color: BLACK; -fx-border-width: 10;" text="确定" textFill="#e4c695">
+                     <font>
+                        <Font name="zihun24hao-zhenhunshoushu" size="40.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            <StackPane fx:id="cancel" layoutX="714.0" layoutY="453.0" prefHeight="45.0" prefWidth="160.0">
+               <children>
+                  <Label fx:id="cancelLabel" alignment="CENTER" prefHeight="65.0" prefWidth="160.0" style="-fx-background-color: BLACK;" text="取消" textFill="#e4c695">
+                     <font>
+                        <Font name="zihun24hao-zhenhunshoushu" size="30.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            <StackPane fx:id="statusTip" layoutX="35.0" layoutY="440.0" prefHeight="39.0" prefWidth="170.0">
+               <children>
+                  <ImageView fx:id="tipImage" fitHeight="39.0" fitWidth="169.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </StackPane>
+            <ImageView fx:id="palyerImage3" fitHeight="236.0" fitWidth="200.0" layoutX="35.0" layoutY="37.0" onMousePressed="#showInfo3" onMouseReleased="#closeInfo3" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="palyerImage2" fitHeight="236.0" fitWidth="200.0" layoutX="1106.0" layoutY="37.0" onMousePressed="#showInfo2" onMouseReleased="#closeInfo2" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="palyerImage1" fitHeight="354.0" fitWidth="300.0" layoutX="1006.0" layoutY="364.0" onMousePressed="#showInfo1" onMouseReleased="#closeInfo1" pickOnBounds="true" preserveRatio="true" />
+            <Label fx:id="info3" layoutX="110.0" layoutY="147.0" text="Label" visible="false"/>
+            <Label fx:id="info2" layoutX="1191.0" layoutY="154.0" text="Label" visible="false"/>
+            <Label fx:id="info1" layoutX="994.0" layoutY="367.0" text="Label" visible="false"/>
+         </children>
+      </AnchorPane>
    </children>
-</AnchorPane>
+</StackPane>

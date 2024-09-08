@@ -28,6 +28,7 @@ public class Game {
      * playerCard1-3 -> 玩家1-3的手牌
      * player1-3 -> 玩家1-3
      */
+    private Player nowPlayer;
     static int[] identityArr = new int[]{1, 2, 3};
     // static ArrayList<Character> characterList = new ArrayList<>();
     static ArrayList<String> characterList = new ArrayList<>();
@@ -221,6 +222,14 @@ public class Game {
             }
         }
         return false;
+    }
+
+    public Player getNowPlayer() {
+        return nowPlayer;
+    }
+
+    public void setNowPlayer(Player nowPlayer) {
+        this.nowPlayer = nowPlayer;
     }
 }
 
