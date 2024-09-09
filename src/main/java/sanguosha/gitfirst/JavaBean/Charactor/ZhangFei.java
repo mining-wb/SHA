@@ -8,7 +8,7 @@ public class ZhangFei extends Character {
 
     @Override
     public void takeAction(int skillId){
-        //咆哮，出杀次数无限制
+        //咆哮，出杀次数无限制,被动技，最开始发动
         if(skillId==1){
             player.setKillNum(10);
         }
