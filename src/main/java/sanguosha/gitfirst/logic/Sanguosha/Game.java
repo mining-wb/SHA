@@ -1,9 +1,9 @@
 package sanguosha.gitfirst.logic.Sanguosha;
 
 import sanguosha.gitfirst.JavaBean.Card;
+import sanguosha.gitfirst.JavaBean.CardColor;
 import sanguosha.gitfirst.JavaBean.Charactor.*;
 import sanguosha.gitfirst.JavaBean.Charactor.Character;
-import sanguosha.gitfirst.logic.Phases.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -33,7 +33,7 @@ public class Game {
      * playerCard1-3 -> 玩家1-3的手牌
      * player1-3 -> 玩家1-3
      */
-    //static int[] identityArr = new int[]{1, 2, 3};
+    static int[] identityArr = new int[]{1, 2, 3};
     static ArrayList<Character> characterList = new ArrayList<>();
     static ArrayList<Card> discard = new ArrayList<>();
     static ArrayList<Card> cardList = new ArrayList<>();
@@ -41,10 +41,6 @@ public class Game {
     static ArrayList<Card> playerCard1 = new ArrayList<>();
     static ArrayList<Card> playerCard2 = new ArrayList<>();
     static ArrayList<Card> playerCard3 = new ArrayList<>();
-
-
-
-            /*第一步：创建玩家对象*/
 
 
     public static Player[] getPlayerArr() {
@@ -58,37 +54,33 @@ public class Game {
     static Player player3 = new Player();*/
     static Player[] PlayerArr = new Player[4];
 
-
-
     // 静态区代码
     static {
-//        // 创建随机对象
-//        Random r = new Random();
+        // 创建随机对象
+        Random r = new Random();
 
-//        // 身份随机分配
-//        /**
-//         * 一个主公, 两个反贼
-//         */
+        // 2.身份随机分配
+        /**
+         * 一个主公, 两个反贼
+         */
 
-//        // 打乱身份数组identity
-//        for (int i = 0; i < identityArr.length; i++) {
-//            int index = r.nextInt(3);
-//            int temp = identityArr[index];
-//            identityArr[index] = identityArr[i];
-//            identityArr[i] = temp;
-//        }
+        // 打乱身份数组identity
+        for (int i = 0; i < identityArr.length; i++) {
+            int index = r.nextInt(3);
+            int temp = identityArr[index];
+            identityArr[index] = identityArr[i];
+            identityArr[i] = temp;
+        }
 
-//        // 分配身份
-//        PlayerArr[1].setIdentity(identityArr[0]);
-//        PlayerArr[2].setIdentity(identityArr[1]);
-//        PlayerArr[3].setIdentity(identityArr[2]);
-
-
-                /*第二步：为玩家分配武将卡*/
+        // 分配身份
+        PlayerArr[1].setIdentity(identityArr[0]);
+        PlayerArr[2].setIdentity(identityArr[1]);
+        PlayerArr[3].setIdentity(identityArr[2]);
 
 
+        // 3.武将随机分配
         // Collections.addAll(characterList, new caocao()......);
-        Collections.addAll(characterList,  new HuangGai(), new ZhangFei(), new LvMeng()) ;
+        Collections.addAll(characterList, new HuangGai(), new ZhangFei()) ;
         // System.out.println(characterList.size());
 
         // rememberList -> 记录已经被分配的武将
@@ -117,11 +109,6 @@ public class Game {
             }
         }
 
-
-
-                /*第三步：玩家获取初始牌*/
-
-
         // 4.牌堆
         /*
             1个洗牌堆, 1个弃牌堆
@@ -137,29 +124,104 @@ public class Game {
         getCard(PlayerArr[3], playerCard3, 4);
 
         shuffleCardList();
-
-
-                /*第四步：玩家回合开始*/
-
-        int turn =1;
-        while(PlayerArr[1].isalive){
-            Phases phases = new Phases();
-            phases.StartPhases(PlayerArr[turn%3]);
-            turn++;
-        }
     }
 
-
+    /*
+     * cardList -> 记录卡堆
+     * discard -> 记录弃牌
+     */
 
     // 初始化牌堆
-    // 把杀闪桃换成数据库中的即可
+    // cardList.add();
     public static void initializeCardList() {
-        for (int i = 0; i < 10; i++) {
-            // 初始化牌堆逻辑没有写
-//            cardList.add();
-//            cardList.add();
-//            cardList.add();
+        cardList.add(new Card("万箭齐发", true, "A", "Heart"));
+        cardList.add(new Card("仁王盾", false, "2", "Club"));
+        cardList.add(new Card("八卦阵", true, "2", "Club"));
+        cardList.add(new Card("八卦阵", true, "2", "Spade"));
+        cardList.add(new Card("南蛮入侵", true, "7", "Club"));
+        cardList.add(new Card("南蛮入侵", true, "K", "Spade"));
+        cardList.add(new Card("南蛮入侵", true, "7", "Spade"));
+        cardList.add(new Card("大宛", false, "K", "Spade"));
+        cardList.add(new Card("寒冰剑", false, "2", "Spade"));
+
+        for (int i = 7; i <= 10; i ++) {
+            if(i == 10){
+                cardList.add(new Card("无中生有", true, "J", "Heart"));
+            }
+            cardList.add(new Card("无中生有", true, Integer.toString(i), "Heart"));
         }
+
+        // 杀 Club 2 - 10 + J
+        for (int i = 2; i <= 11; i ++) {
+            if(i == 11){
+                cardList.add(new Card("杀", true, "J", "Club"));
+            }
+            cardList.add(new Card("杀", true, Integer.toString(i), "Club"));
+        }
+
+        // 杀 Spade 4 - 10
+        for (int i = 4; i <= 10; i++) {
+            cardList.add(new Card("杀", true, Integer.toString(i), "Spade"));
+        }
+
+        // 杀 Diamond 4 - 10 + K
+        for (int i = 4; i <= 11; i++) {
+            if(i == 11){
+                cardList.add(new Card("杀", true, "K", "Diamond"));
+            }
+            cardList.add(new Card("杀", true, Integer.toString(i), "Diamond"));
+        }
+
+        // 杀 Heart J 4 7 10
+        for(int i = 1; i <= 10; i += 3){
+            if(i == 1){
+                cardList.add(new Card("杀", true, "J", "Heart"));
+            }
+            cardList.add(new Card("杀", true, Integer.toString(i), "Heart"));
+        }
+
+        // 桃 Diamond Q 2 3
+        for (int i = 1; i <= 3; i++) {
+            if(i == 1){
+                cardList.add(new Card("桃", true, "Q", "Diamond"));
+            }
+            cardList.add(new Card("桃", true, Integer.toString(i), "Diamond"));
+        }
+
+        // 桃 Heart 3 - 9 Q
+        for (int i = 3; i <= 10; i++) {
+            if(i == 10){
+                cardList.add(new Card("桃", true, "Q", "Heart"));
+            }
+            cardList.add(new Card("桃", true, Integer.toString(i), "Heart"));
+        }
+
+        cardList.add(new Card("桃园结义", true, "A", "Heart"));
+        cardList.add(new Card("爪黄飞电", true, "1", "Heart"));
+        cardList.add(new Card("的卢", true, "5", "Club"));
+        cardList.add(new Card("紫骍", true, "2", "Diamond"));
+        cardList.add(new Card("绝影", true, "5", "Spade"));
+        cardList.add(new Card("诸葛连弩", true, "A", "Diamond"));
+        cardList.add(new Card("诸葛连弩", true, "A", "Club"));
+        cardList.add(new Card("赤兔", true, "5", "Heart"));
+
+        for (int i = 1; i <= 10; i++) {
+            if(i == 1){
+                cardList.add(new Card("闪", false, "J", "Diamond"));
+            }
+            cardList.add(new Card("闪", false, Integer.toString(i), "Diamond"));
+        }
+
+        cardList.add(new Card("闪", false, "J", "Heart"));
+        cardList.add(new Card("闪", false, "K", "Heart"));
+        cardList.add(new Card("闪", false, "Q", "Heart"));
+        cardList.add(new Card("闪", false, "2", "Heart"));
+        cardList.add(new Card("闪", false, "8", "Heart"));
+        cardList.add(new Card("闪", false, "9", "Heart"));
+        cardList.add(new Card("青釭剑", true, "6", "Spade"));
+        cardList.add(new Card("青龙偃月刀", true, "5", "Spade"));
+        cardList.add(new Card("骅骝", true, "K", "Diamond"));
+
         shuffleCardList();
     }
 
