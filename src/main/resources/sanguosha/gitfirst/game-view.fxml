@@ -26,7 +26,7 @@
             </Label>
             <StackPane fx:id="vertify" layoutX="416.0" layoutY="446.0" prefHeight="45.0" prefWidth="160.0">
                <children>
-                  <Label fx:id="vertifyLabel" alignment="CENTER" prefHeight="51.0" prefWidth="165.0" style="-fx-background-color: DARKGREEN; -fx-border-color: BLACK; -fx-border-width: 10;" text="确定" textFill="#e4c695">
+                  <Label fx:id="vertifyTarget" alignment="CENTER" onMousePressed="#vertifyTarget" prefHeight="51.0" prefWidth="165.0" style="-fx-background-color: DARKGREEN; -fx-border-color: BLACK; -fx-border-width: 10;" text="确定" textFill="#e4c695">
                      <font>
                         <Font name="zihun24hao-zhenhunshoushu" size="40.0" />
                      </font>

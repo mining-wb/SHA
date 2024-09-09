@@ -211,4 +211,11 @@ public class GameView {
     public void nextPlayer(MouseEvent mouseEvent) {
 
     }
+
+    /**
+     * 玩家确认手牌的使用对象后发生的方法
+     * @param mouseEvent
+     */
+    public void vertifyTarget(MouseEvent mouseEvent) {
+    }
 }
