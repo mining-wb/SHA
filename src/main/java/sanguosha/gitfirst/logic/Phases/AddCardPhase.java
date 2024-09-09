@@ -18,7 +18,6 @@ public class AddCardPhase extends Phase{
             //后续传入牌堆
             ArrayList<Card> arrayList = new ArrayList<>();
             Game.getCard(tmp,arrayList,2+tmp.getIdentity());
-
         }
     }
 }

@@ -18,6 +18,7 @@ public class Phases {
         roop.add(new DoCardPhase());    //添加出牌阶段 2
         roop.add(new LosePhase());      //添加弃牌阶段 3
         roop.add(new OuterPhase());       //添加结束阶段 4
+        roop.add(new OuterPhase());       //添加响应阶段 5
     }
     //阶段开始
     public void StartPhases(Player tmp)
