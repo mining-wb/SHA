@@ -7,7 +7,6 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<?import javafx.scene.control.ScrollPane?>
 <StackPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="1334.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sanguosha.gitfirst.GameView">
    <children>
       <ImageView fx:id="backgroundImage" fitHeight="750.0" fitWidth="1334.0" pickOnBounds="true" preserveRatio="true" />
@@ -36,7 +35,7 @@
             </StackPane>
             <StackPane fx:id="cancel" layoutX="714.0" layoutY="453.0" prefHeight="45.0" prefWidth="160.0">
                <children>
-                  <Label fx:id="cancelLabel" alignment="CENTER" prefHeight="65.0" prefWidth="160.0" style="-fx-background-color: BLACK;" text="取消" textFill="#e4c695">
+                  <Label fx:id="cancelLabel" alignment="CENTER" onMousePressed="#nextPlayer" prefHeight="65.0" prefWidth="160.0" style="-fx-background-color: BLACK;" text="回合结束" textFill="#e4c695">
                      <font>
                         <Font name="zihun24hao-zhenhunshoushu" size="30.0" />
                      </font>

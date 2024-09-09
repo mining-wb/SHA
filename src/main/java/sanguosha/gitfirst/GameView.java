@@ -203,4 +203,12 @@ public class GameView {
         // 请求焦点
         rootPane.requestFocus();
     }
+
+    /**
+     * 玩家按下取消回合后触发的方法
+     * @param mouseEvent 鼠标事件，可以不管
+     */
+    public void nextPlayer(MouseEvent mouseEvent) {
+
+    }
 }
