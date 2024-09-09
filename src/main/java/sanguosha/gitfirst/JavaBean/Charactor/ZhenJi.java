@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Scanner;
 
-public class ZhenFu extends Character {
+public class ZhenJi extends Character {
 
-    public ZhenFu(int maxhp) {
-        super(maxhp);
+    public ZhenJi() {
+        super(3);
     }
 
     @Override
