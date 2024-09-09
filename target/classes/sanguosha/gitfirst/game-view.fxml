@@ -12,7 +12,7 @@
       <ImageView fx:id="backgroundImage" fitHeight="750.0" fitWidth="1334.0" pickOnBounds="true" preserveRatio="true" />
       <AnchorPane fx:id="rootPane" prefHeight="200.0" prefWidth="200.0">
          <children>
-            <HBox fx:id="playerCard1" alignment="CENTER_LEFT" layoutX="26.0" layoutY="549.0" maxHeight="180.0" maxWidth="780.0" prefHeight="180.0" prefWidth="780.0">
+            <HBox fx:id="playerCard1" alignment="CENTER_LEFT" layoutX="59.0" layoutY="549.0" maxHeight="180.0" maxWidth="885.0" prefHeight="180.0" prefWidth="813.0" spacing="5.0">
                <children>
                   <ImageView fx:id="i1" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
                   <ImageView fx:id="i2" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
@@ -21,36 +21,13 @@
                   <ImageView fx:id="i5" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </HBox>
-            <HBox fx:id="skillBox" alignment="CENTER" layoutX="794.0" layoutY="615.0" prefHeight="47.0" prefWidth="200.0" spacing="5.0">
-               <children>
-                  <Label lineSpacing="5.0">
-                     <font>
-                        <Font name="LiSu" size="27.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="83.0" layoutY="20.0" text="清正">
-                     <font>
-                        <Font name="LiSu" size="27.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="110.0" layoutY="16.0" text="护驾">
-                     <font>
-                        <Font name="LiSu" size="27.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="115.0" layoutY="16.0" text="奸雄">
-                     <font>
-                        <Font name="LiSu" size="27.0" />
-                     </font>
-                  </Label>
-               </children>
-            </HBox>
-            <Label fx:id="tipLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="26.0" layoutY="489.0" lineSpacing="1.0" text="出牌阶段，请选择一张牌" textAlignment="CENTER">
+            <HBox fx:id="skillBox" alignment="CENTER" layoutX="800.0" layoutY="615.0" prefHeight="47.0" prefWidth="84.0" spacing="5.0" />
+            <Label fx:id="tipLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="59.0" layoutY="486.0" lineSpacing="1.0" text="出牌阶段，请选择一张牌" textAlignment="CENTER">
                <font>
                   <Font name="LiSu" size="18.0" />
                </font>
             </Label>
-            <Label fx:id="cardNum" layoutX="871.0" layoutY="679.0" text="2/4">
+            <Label fx:id="cardNum" layoutX="936.0" layoutY="683.0" text="2/4">
                <font>
                   <Font name="Lucida Bright" size="18.0" />
                </font>
@@ -78,12 +55,29 @@
                   <ImageView fx:id="tipImage" fitHeight="39.0" fitWidth="169.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
-            <ImageView fx:id="palyerImage3" fitHeight="236.0" fitWidth="200.0" layoutX="35.0" layoutY="37.0" onMousePressed="#showInfo3" onMouseReleased="#closeInfo3" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="palyerImage3" fitHeight="236.0" fitWidth="200.0" layoutX="110.0" layoutY="37.0" onMousePressed="#showInfo3" onMouseReleased="#closeInfo3" pickOnBounds="true" preserveRatio="true" />
             <ImageView fx:id="palyerImage2" fitHeight="236.0" fitWidth="200.0" layoutX="1106.0" layoutY="37.0" onMousePressed="#showInfo2" onMouseReleased="#closeInfo2" pickOnBounds="true" preserveRatio="true" />
             <ImageView fx:id="palyerImage1" fitHeight="354.0" fitWidth="300.0" layoutX="1006.0" layoutY="364.0" onMousePressed="#showInfo1" onMouseReleased="#closeInfo1" pickOnBounds="true" preserveRatio="true" />
-            <Label fx:id="info3" layoutX="110.0" layoutY="147.0" text="Label" visible="false"/>
-            <Label fx:id="info2" layoutX="1191.0" layoutY="154.0" text="Label" visible="false"/>
-            <Label fx:id="info1" layoutX="994.0" layoutY="367.0" text="Label" visible="false"/>
+            <Label fx:id="info3" alignment="CENTER_RIGHT" layoutX="110.0" layoutY="147.0" maxWidth="200.0" style="-fx-background-color: BLACK;" text="你可以将一张红色牌当【杀】使用或打出。" textFill="WHITE" visible="false" wrapText="true">
+               <font>
+                  <Font name="LiSu" size="25.0" />
+               </font>
+            </Label>
+            <Label fx:id="info2" alignment="CENTER_RIGHT" layoutX="1191.0" layoutY="154.0" maxWidth="200.0" style="-fx-background-color: BLACK;" text="你可以将一张【杀】当【闪】、【闪】当【杀】使用或打出。" textFill="WHITE" visible="false" wrapText="true">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+            <Label fx:id="info1" alignment="CENTER_RIGHT" layoutX="994.0" layoutY="367.0" maxWidth="200.0" style="-fx-background-color: BLACK;" text="锁定技，你使用【杀】无次数限制。" textFill="WHITE" visible="false" wrapText="true">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+            <Label layoutX="936.0" layoutY="620.0" text="咆哮">
+               <font>
+                  <Font name="LiSu" size="27.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
    </children>
