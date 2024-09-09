@@ -86,20 +86,23 @@ public class Game {
         ArrayList<Character> rememberList = new ArrayList<>();
         for (int i = 0; i < 3; i++) {
             while (true) {
-                Character Character = getCharacter(characterList);
-                if(check_IF_Exist(rememberList, Character)){
+                Character character = getCharacter(characterList);
+                if(check_IF_Exist(rememberList, character)){
                     // 该武将已经被分配 -> 重新分配
                     continue;
                 }else{
-                    // 该武将未被分配 -> 分配给该玩家 -> 记录该被分配武将
+                    // 该武将未被分配 -> 分配给该玩家并将玩家对象传入其武将类 -> 记录该被分配武将
                     if(i == 0) {
-                        PlayerArr[1].setCharacter(Character);
+                        PlayerArr[1].setCharacter(character);
+                        character.setPlayer(PlayerArr[1]);
                     } else if (i == 1){
-                        PlayerArr[2].setCharacter(Character);
+                        PlayerArr[2].setCharacter(character);
+                        character.setPlayer(PlayerArr[2]);
                     } else if (i == 2){
-                        PlayerArr[3].setCharacter(Character);
+                        PlayerArr[3].setCharacter(character);
+                        character.setPlayer(PlayerArr[3]);
                     }
-                    rememberList.add(Character);
+                    rememberList.add(character);
                     break;
                 }
             }
