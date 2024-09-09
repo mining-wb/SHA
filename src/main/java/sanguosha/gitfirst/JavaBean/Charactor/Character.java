@@ -8,12 +8,12 @@ alive状态，card和equipment等是player自带，在此为方便运行先虚�
 
 import sanguosha.gitfirst.JavaBean.Card;
 import sanguosha.gitfirst.JavaBean.CardColor;
+import sanguosha.gitfirst.logic.Sanguosha.Player;
 
 import java.util.ArrayList;
 
 public class Character {
-    public int id;//玩家顺序
-    public int skillId;//技能id,决定发动哪个技能
+    public Player player;//玩家
 
     public int getHp() {
         return Hp;
@@ -22,26 +22,18 @@ public class Character {
     public int Hp;//血量上限
 
 
-
-    public boolean isAlive;//存活状态(虚设)
-    public ArrayList<Card> card;//象征手牌(虚设)
-    public Equipment weaponsslot;//武器栏(虚设)
-    public Equipment column;//防具栏(虚设)
-    public boolean sha;//出杀限制(虚设)
-    public int hp;//血量(虚设)
-    public CardColor cardColor;//花色(虚设)
-
-
-
     //初始化武将状态(还需要写个地主血量+1的函数，以及手牌函数)
     public Character(int maxhp) {
         this.Hp = maxhp;
-        isAlive = true;
-        sha=true;
+    }
+
+    //传入玩家对象
+    public void setPlayer(Player player) {
+        this.player=player;
     }
 
     //技能(武将发动技能函数)
-    public void takeAction(int sid) {
+    public void takeAction(int killId) {
 
     }
 }

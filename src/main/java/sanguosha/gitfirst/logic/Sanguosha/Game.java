@@ -1,5 +1,9 @@
 package sanguosha.gitfirst.logic.Sanguosha;
 
+import sanguosha.gitfirst.JavaBean.Card;
+import sanguosha.gitfirst.JavaBean.Charactor.*;
+import sanguosha.gitfirst.JavaBean.Charactor.Character;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
@@ -28,26 +32,22 @@ public class Game {
      * playerCard1-3 -> 玩家1-3的手牌
      * player1-3 -> 玩家1-3
      */
-    private Player nowPlayer;
     static int[] identityArr = new int[]{1, 2, 3};
-    // static ArrayList<Character> characterList = new ArrayList<>();
-    static ArrayList<String> characterList = new ArrayList<>();
-    // static ArrayList<Card> discard = new ArrayList<>();
-    // static ArrayList<Card> cardList = new ArrayList<>();
-    static ArrayList<String> discard = new ArrayList<>();
-    static ArrayList<String> cardList = new ArrayList<>();
-    // static ArrayList<Card> playerCard1 = new ArrayList<>();
-    // static ArrayList<Card> playerCard2 = new ArrayList<>();
-    // static ArrayList<Card> playerCard3 = new ArrayList<>();
-    static ArrayList<String> playerCard1 = new ArrayList<>();
-    static ArrayList<String> playerCard2 = new ArrayList<>();
-    static ArrayList<String> playerCard3 = new ArrayList<>();
+    static ArrayList<Character> characterList = new ArrayList<>();
+    static ArrayList<Card> discard = new ArrayList<>();
+    static ArrayList<Card> cardList = new ArrayList<>();
+
+    static ArrayList<Card> playerCard1 = new ArrayList<>();
+    static ArrayList<Card> playerCard2 = new ArrayList<>();
+    static ArrayList<Card> playerCard3 = new ArrayList<>();
+
 
     public static Player[] getPlayerArr() {
         return PlayerArr;
     }
 
-    // 1.创建三个player对象
+    // 1.创建一个player数组, 存放四个player对象
+    // 从下标为1开始使用
     /*static Player player1 = new Player();
     static Player player2 = new Player();
     static Player player3 = new Player();*/
@@ -79,27 +79,30 @@ public class Game {
 
         // 3.武将随机分配
         // Collections.addAll(characterList, new caocao()......);
-        Collections.addAll(characterList, "曹操", "刘备", "张飞", "吕蒙", "司马懿", "黄盖");
+        Collections.addAll(characterList, new GuanYu(), new HuangGai(), new ZhangFei(), new ZhenJi()) ;
         // System.out.println(characterList.size());
 
         // rememberList -> 记录已经被分配的武将
-        ArrayList<String> rememberList = new ArrayList<>();
+        ArrayList<Character> rememberList = new ArrayList<>();
         for (int i = 0; i < 3; i++) {
             while (true) {
-                String Character = getCharacter(characterList);
-                if(check_IF_Exist(rememberList, Character)){
+                Character character = getCharacter(characterList);
+                if(check_IF_Exist(rememberList, character)){
                     // 该武将已经被分配 -> 重新分配
                     continue;
                 }else{
-                       // 该武将未被分配 -> 分配给该玩家 -> 记录该被分配武将
+                    // 该武将未被分配 -> 分配给该玩家并将玩家对象传入其武将类 -> 记录该被分配武将
                     if(i == 0) {
-                        // PlayerArr[1].setCharacter(Character);
+                        PlayerArr[1].setCharacter(character);
+                        character.setPlayer(PlayerArr[1]);
                     } else if (i == 1){
-                        // PlayerArr[2].setCharacter(Character);
+                        PlayerArr[2].setCharacter(character);
+                        character.setPlayer(PlayerArr[2]);
                     } else if (i == 2){
-                        // PlayerArr[3].setCharacter(Character);
+                        PlayerArr[3].setCharacter(character);
+                        character.setPlayer(PlayerArr[3]);
                     }
-                    rememberList.add(Character);
+                    rememberList.add(character);
                     break;
                 }
             }
@@ -131,9 +134,10 @@ public class Game {
     // 把杀闪桃换成数据库中的即可
     public static void initializeCardList() {
         for (int i = 0; i < 10; i++) {
-            cardList.add("杀");
-            cardList.add("闪");
-            cardList.add("桃");
+            // 初始化牌堆逻辑没有写
+//            cardList.add();
+//            cardList.add();
+//            cardList.add();
         }
         shuffleCardList();
     }
@@ -144,7 +148,7 @@ public class Game {
     }
 
     // 玩家抽牌功能，玩家从洗牌堆抽取指定数量的牌
-    public static void getCard(Player player, ArrayList<String> playerCards, int numCards) {
+    public static void getCard(Player player, ArrayList<Card> playerCards, int numCards) {
         for (int i = 0; i < numCards; i++) {
             if (cardList.isEmpty()) {
                 // 牌堆空
@@ -181,7 +185,7 @@ public class Game {
     }
 
     // 玩家弃牌，将卡牌加入弃牌堆
-    public static void discardCard(Player player, String card, ArrayList<String> playerCards, boolean flag) {
+    public static void discardCard(Player player, Card card, ArrayList<Card> playerCards, boolean flag) {
         // 两种情况: 1.被顺手牵羊或过河拆桥导致丢牌
         //          2. 回合结束主动弃牌
         if (playerCards.contains(card)) {
@@ -200,11 +204,11 @@ public class Game {
      * @param characterList
      * @return
      */
-    public static String getCharacter(ArrayList<String> characterList){
+    public static Character getCharacter(ArrayList<Character> characterList){
         Random r = new Random();
         int index = r.nextInt(characterList.size());
-        String Character = characterList.get(index);
-        return Character;
+        Character character = characterList.get(index);
+        return character;
     }
 
     /**
@@ -215,21 +219,13 @@ public class Game {
      * @param character
      * @return
      */
-    public static boolean check_IF_Exist(ArrayList<String> rememberList, String character){
+    public static boolean check_IF_Exist(ArrayList<Character> rememberList, Character character){
         for (int i = 0; i < rememberList.size(); i++) {
             if(character.equals(rememberList.get(i))){
                 return true;
             }
         }
         return false;
-    }
-
-    public Player getNowPlayer() {
-        return nowPlayer;
-    }
-
-    public void setNowPlayer(Player nowPlayer) {
-        this.nowPlayer = nowPlayer;
     }
 }
 

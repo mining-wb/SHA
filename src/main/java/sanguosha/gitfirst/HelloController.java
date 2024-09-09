@@ -39,7 +39,7 @@ public class HelloController {
             gameView.addListener();
 
 
-        Scene scene = new Scene(root);
+        Scene scene = new Scene(root,1334,750);
         Stage gameStage = new Stage();
         gameStage.setScene(scene);
         gameStage.setTitle("三国杀");

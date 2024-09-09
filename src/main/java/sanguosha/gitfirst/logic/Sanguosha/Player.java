@@ -19,10 +19,6 @@ public class Player {
         return canDo;
     }
 
-    public int getCurrent() {
-        return current;
-    }
-
     public int getCurrentID() {
         return currentID;
     }
@@ -43,6 +39,7 @@ public class Player {
         return dead;
     }
 
+    private int killNum;//出杀次数
     private boolean dead;
     private String name;
     private VBox cardsView;
@@ -50,7 +47,6 @@ public class Player {
     private int currentID;
     private boolean canAdd;
     private boolean canDo;
-    private int current;
     private int id; // 自己的id
     private int nextId; // 下一位玩家id
     private int maxHp; // 血量上限
@@ -71,6 +67,7 @@ public class Player {
     public Player(int identity, Character character) {
         this.identity = identity;
         this.character = character;
+        this.killNum = 1;
         if(this.identity == 1)
         {
             id = 1;
@@ -323,6 +320,14 @@ public class Player {
             imageViews[i] = playerCard.get(i).getView();
         }
         return imageViews;
+    }
+
+    public int getKillNum() {
+        return killNum;
+    }
+
+    public void setKillNum(int killNum) {
+        this.killNum = killNum;
     }
 }
 

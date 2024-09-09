@@ -10,18 +10,10 @@
 <StackPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="1334.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sanguosha.gitfirst.GameView">
    <children>
       <ImageView fx:id="backgroundImage" fitHeight="750.0" fitWidth="1334.0" pickOnBounds="true" preserveRatio="true" />
-      <AnchorPane fx:id="rootPane" prefHeight="200.0" prefWidth="200.0">
+      <AnchorPane fx:id="rootPane" prefHeight="750.0" prefWidth="1334.0">
          <children>
-            <HBox fx:id="playerCard1" alignment="CENTER_LEFT" layoutX="59.0" layoutY="549.0" maxHeight="180.0" maxWidth="885.0" prefHeight="180.0" prefWidth="813.0" spacing="5.0">
-               <children>
-                  <ImageView fx:id="i1" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="i2" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="i3" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="i4" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="i5" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
-            </HBox>
-            <HBox fx:id="skillBox" alignment="CENTER" layoutX="800.0" layoutY="615.0" prefHeight="47.0" prefWidth="84.0" spacing="5.0" />
+            <HBox fx:id="playerCard1" alignment="CENTER_LEFT" layoutX="10.0" layoutY="549.0" maxHeight="180.0" maxWidth="885.0" prefHeight="180.0" spacing="5.0" />
+             <HBox fx:id="skillBox" alignment="CENTER" layoutX="800.0" layoutY="615.0" prefHeight="47.0" prefWidth="84.0" spacing="5.0" />
             <Label fx:id="tipLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="59.0" layoutY="486.0" lineSpacing="1.0" text="出牌阶段，请选择一张牌" textAlignment="CENTER">
                <font>
                   <Font name="LiSu" size="18.0" />
@@ -34,7 +26,7 @@
             </Label>
             <StackPane fx:id="vertify" layoutX="416.0" layoutY="446.0" prefHeight="45.0" prefWidth="160.0">
                <children>
-                  <Label fx:id="vertifyLabel" alignment="CENTER" prefHeight="51.0" prefWidth="165.0" style="-fx-background-color: DARKGREEN; -fx-border-color: BLACK; -fx-border-width: 10;" text="确定" textFill="#e4c695">
+                  <Label fx:id="vertifyTarget" alignment="CENTER" onMousePressed="#vertifyTarget" prefHeight="51.0" prefWidth="165.0" style="-fx-background-color: DARKGREEN; -fx-border-color: BLACK; -fx-border-width: 10;" text="确定" textFill="#e4c695">
                      <font>
                         <Font name="zihun24hao-zhenhunshoushu" size="40.0" />
                      </font>
@@ -43,7 +35,7 @@
             </StackPane>
             <StackPane fx:id="cancel" layoutX="714.0" layoutY="453.0" prefHeight="45.0" prefWidth="160.0">
                <children>
-                  <Label fx:id="cancelLabel" alignment="CENTER" prefHeight="65.0" prefWidth="160.0" style="-fx-background-color: BLACK;" text="取消" textFill="#e4c695">
+                  <Label fx:id="cancelLabel" alignment="CENTER" onMousePressed="#nextPlayer" prefHeight="65.0" prefWidth="160.0" style="-fx-background-color: BLACK;" text="回合结束" textFill="#e4c695">
                      <font>
                         <Font name="zihun24hao-zhenhunshoushu" size="30.0" />
                      </font>
@@ -78,7 +70,7 @@
                   <Font name="LiSu" size="27.0" />
                </font>
             </Label>
-            <ImageView fx:id="showCardImage" fitHeight="240.0" fitWidth="200.0" layoutX="576.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="showCardImage" fitHeight="180.0" fitWidth="150.0" layoutX="576.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </AnchorPane>
    </children>

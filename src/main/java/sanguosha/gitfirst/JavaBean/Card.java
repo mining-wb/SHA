@@ -5,13 +5,30 @@ import javafx.scene.image.ImageView;
 import sanguosha.gitfirst.SanGuoShaApplication;
 
 public  class Card {
-  private Image image = new Image(SanGuoShaApplication.class.getResource(getPath()).toString());
+  private Image image;
     private ImageView view = new ImageView(image);
     private String name;
-    private CardColor color;
+    /**
+     * 红色为true
+     * 否则为false
+     */
+    private boolean color;
     private boolean hasTarget;
-    private CardRank rank;
-    private CardType type;
+    private int rank;
+    private String type;
+
+    public Card(String name, boolean color, boolean hasTarget, int rank, String type) {
+        this.name = name;
+        this.color = color;
+        this.hasTarget = hasTarget;
+        this.rank = rank;
+        this.type = type;
+        /**
+         *
+        image  = new Image(SanGuoShaApplication.class.getResource(getPath()).toString());
+
+         */
+         }
 
     public String getPath()
     {
