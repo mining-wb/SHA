@@ -1,32 +1,18 @@
 package sanguosha.gitfirst.logic.Phases;
 
+import sanguosha.gitfirst.JavaBean.RealCard.Sha;
 import sanguosha.gitfirst.logic.Sanguosha.Player;
 
 public class DoCardPhase extends Phase{
     @Override
-
-    public void PhaseStart(Player tmp) {
+    public void PhaseStart(Player tmp) {//玩家自身，人机1，人机2
         super.PhaseStart(tmp);
         if(tmp.isCanDo())
         {
             int  operation;
-            operation=tmp.getOperationID();
+            operation=tmp.getOperationID();//通过点击事件传入行为代号
             while(operation!=0)
             {
-                switch (operation)
-                {
-                    case 1:
-                        break;
-                    case 2:
-                        break;
-                    case 3:
-                        break;
-                    case 4:
-                        break;
-                    default:
-                        System.out.println("UnExcepted Operation!");
-                        break;
-                }
                 operation = tmp.getOperationID();
             }
         }
