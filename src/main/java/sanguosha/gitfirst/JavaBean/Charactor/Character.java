@@ -22,21 +22,9 @@ public class Character {
     public int Hp;//血量上限
 
 
-
-    public boolean isAlive;//存活状态(虚设)
-    public ArrayList<Card> card;//象征手牌(虚设)
-    public Equipment weaponsslot;//武器栏(虚设)
-    public Equipment column;//防具栏(虚设)
-    public boolean sha;//出杀限制(虚设)
-    public CardColor cardColor;//花色(虚设)
-
-
-
     //初始化武将状态(还需要写个地主血量+1的函数，以及手牌函数)
     public Character(int maxhp) {
         this.Hp = maxhp;
-        isAlive = true;
-        sha=true;
     }
 
     //传入玩家对象
