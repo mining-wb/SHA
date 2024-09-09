@@ -7,11 +7,18 @@ import sanguosha.gitfirst.JavaBean.Card;
 import sanguosha.gitfirst.JavaBean.CardColor;
 import sanguosha.gitfirst.JavaBean.Charactor.*;
 import sanguosha.gitfirst.JavaBean.Charactor.Character;
+import sanguosha.gitfirst.JavaBean.RealCard.Nanman;
+import sanguosha.gitfirst.JavaBean.RealCard.Sha;
+import sanguosha.gitfirst.JavaBean.RealCard.Wanjian;
 import sanguosha.gitfirst.SanGuoShaApplication;
+import sanguosha.gitfirst.logic.Phases.AddCardPhase;
+import sanguosha.gitfirst.logic.Phases.EndPhase;
+import sanguosha.gitfirst.logic.Phases.Phases;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Random;
 
 public class Game {
@@ -66,10 +73,11 @@ public class Game {
     /*static Player player1 = new Player();
     static Player player2 = new Player();
     static Player player3 = new Player();*/
-    static Player[] PlayerArr = new Player[4];
+    static Player[] PlayerArr = new Player[]{new Player(),new Player(),new Player(),new Player()};
 
     // 静态区代码
     static {
+
         // 创建随机对象
         Random r = new Random();
 
@@ -133,25 +141,13 @@ public class Game {
 
         // 初始化牌堆
         initializeCardList();
-        FXMLLoader fxmlLoader = new FXMLLoader(SanGuoShaApplication.class.getResource("game-view.fxml"));
-        try {
-            Parent root = fxmlLoader.load();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        GameView gameView = fxmlLoader.getController();
-
-        PlayerArr[1] = new Player();
-        PlayerArr[2] = new Player();
-        PlayerArr[3] = new Player();
         // 玩家开始抽牌
         getCard(PlayerArr[1], PlayerArr[1].getPlayerCard(), 4);
         getCard(PlayerArr[2], PlayerArr[2].getPlayerCard(), 4);
         getCard(PlayerArr[3], PlayerArr[3].getPlayerCard(), 4);
-        for (Card card : PlayerArr[1].getPlayerCard()) {
-            gameView.addCard(card);
-        }
         shuffleCardList();
+
+
     }
 
     /*
@@ -343,13 +339,57 @@ public class Game {
      * @param character
      * @return
      */
-    public static boolean check_IF_Exist(ArrayList<Character> rememberList, Character character){
+    public static boolean check_IF_Exist(ArrayList<Character> rememberList, Character character) {
         for (int i = 0; i < rememberList.size(); i++) {
-            if(character.equals(rememberList.get(i))){
+            if (character.equals(rememberList.get(i))) {
                 return true;
             }
         }
         return false;
+    }
+    public static void getStart()
+    {
+        int turn =1;
+        while(PlayerArr[2].isalive||PlayerArr[3].isalive){
+            if(turn%3==1){
+                Phases phases = new Phases();
+                phases.StartPhases(PlayerArr[1]);
+            }else{
+                Player player = PlayerArr[turn%3];
+                ArrayList<Card> cards = player.getPlayerCard();
+
+                //人机摸牌
+                AddCardPhase addCardPhase = new AddCardPhase();
+                addCardPhase.PhaseStart(player);
+
+                //人机出牌
+                for(int i=0;i<cards.size();i++){
+                    if(Objects.equals(cards.get(i).getName(), "杀")){
+                        Sha sha = new Sha();
+                        sha.use(player,PlayerArr[1]);
+                    }
+                    if(Objects.equals(cards.get(i).getName(), "万箭齐发")){
+                        Wanjian wanjian = new Wanjian();
+                        wanjian.use(player);
+                    }
+                    if(Objects.equals(cards.get(i).getName(), "南蛮入侵")){
+                        Nanman nanman = new Nanman();
+                        nanman.use(player);
+                    }
+                }
+
+                //人机弃牌阶段
+                for(int i=0;i<(player.getMaxHp()-player.getNowHp());i++){
+                    if(!cards.isEmpty()) //还有手牌
+                        cards.remove(cards.get(cards.size()-1));//每次弃末尾一张手牌
+                }
+
+                //人机结束阶段
+                EndPhase endPhase = new EndPhase();
+                endPhase.PhaseStart(player);
+            }
+            turn++;
+        }
     }
 }
 

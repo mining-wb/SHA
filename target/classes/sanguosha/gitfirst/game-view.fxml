@@ -14,9 +14,9 @@
          <children>
             <HBox fx:id="playerCard1" alignment="CENTER_LEFT" layoutX="10.0" layoutY="549.0" maxHeight="180.0" maxWidth="885.0" prefHeight="180.0" spacing="5.0" />
              <HBox fx:id="skillBox" alignment="CENTER" layoutX="800.0" layoutY="615.0" prefHeight="47.0" prefWidth="84.0" spacing="5.0" />
-            <Label fx:id="tipLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="59.0" layoutY="486.0" lineSpacing="1.0" text="出牌阶段，请选择一张牌" textAlignment="CENTER">
+            <Label fx:id="tipLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="59.0" layoutY="486.0" lineSpacing="1.0" text="出牌阶段，请选择一张牌" textAlignment="CENTER" textFill="#795a29">
                <font>
-                  <Font name="LiSu" size="18.0" />
+                  <Font name="书体坊兰亭体" size="18.0" />
                </font>
             </Label>
             <Label fx:id="cardNum" layoutX="936.0" layoutY="683.0" text="2/4">
@@ -33,9 +33,9 @@
                   </Label>
                </children>
             </StackPane>
-            <StackPane fx:id="cancel" layoutX="714.0" layoutY="453.0" prefHeight="45.0" prefWidth="160.0">
+            <StackPane fx:id="cancel" layoutX="714.0" layoutY="453.0" onMousePressed="#endPhase" prefHeight="45.0" prefWidth="160.0">
                <children>
-                  <Label fx:id="cancelLabel" alignment="CENTER" onMousePressed="#nextPlayer" prefHeight="65.0" prefWidth="160.0" style="-fx-background-color: BLACK;" text="回合结束" textFill="#e4c695">
+                  <Label fx:id="cancelLabel" alignment="CENTER" onMousePressed="#endPhase" prefHeight="65.0" prefWidth="160.0" style="-fx-background-color: BLACK;" text="回合结束" textFill="#e4c695">
                      <font>
                         <Font name="zihun24hao-zhenhunshoushu" size="30.0" />
                      </font>
@@ -67,10 +67,30 @@
             </Label>
             <Label layoutX="936.0" layoutY="620.0" text="咆哮">
                <font>
-                  <Font name="LiSu" size="27.0" />
+                  <Font name="书体坊兰亭体" size="27.0" />
                </font>
             </Label>
             <ImageView fx:id="showCardImage" fitHeight="180.0" fitWidth="150.0" layoutX="576.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
+            <Label layoutX="886.0" layoutY="524.0" text="当前血量">
+               <font>
+                  <Font name="经典繁毛楷" size="25.0" />
+               </font>
+            </Label>
+            <Label fx:id="playerHp1" layoutX="910.0" layoutY="571.0" text="Label" textAlignment="CENTER" textFill="RED">
+               <font>
+                  <Font name="经典繁毛楷" size="21.0" />
+               </font>
+            </Label>
+            <Label fx:id="choice3" layoutX="340.0" layoutY="126.0" onMousePressed="#choosePlayer3" text="选择" textFill="#795a29">
+               <font>
+                  <Font name="书体坊兰亭体" size="28.0" />
+               </font>
+            </Label>
+            <Label fx:id="choice2" layoutX="1030.0" layoutY="126.0" onMousePressed="#choosePlayer2" text="选择" textFill="#795a29">
+               <font>
+                  <Font name="书体坊兰亭体" size="28.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
    </children>

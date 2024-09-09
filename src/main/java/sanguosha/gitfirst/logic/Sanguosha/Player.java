@@ -1,6 +1,8 @@
 package sanguosha.gitfirst.logic.Sanguosha;
 
 
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
@@ -51,7 +53,7 @@ public class Player {
     private int id; // 自己的id
     private int nextId; // 下一位玩家id
     private int maxHp; // 血量上限
-    private int nowHp; // 当前血量与手牌上限
+    private IntegerProperty nowHp = new SimpleIntegerProperty(this, "nowHp", 4); // 将当前血量变为 IntegerProperty
     private Phases phases;
     private ArrayList<Card> playerCard = new ArrayList<>(); // 手牌
     int identity; // 身份
@@ -70,24 +72,22 @@ public class Player {
         this.identity = identity;
         this.character = character;
         this.killNum = 1;
-        if(this.identity == 1)
-        {
+        if (this.identity == 1) {
             id = 1;
             maxHp = 1 + character.getHp();
-        }
-        else if(this.identity == 2){
+        } else if (this.identity == 2) {
             id = 2;
             maxHp = character.getHp();
-        }
-        else
-        {
+        } else {
             id = 3;
             maxHp = character.getHp();
         }
         nextId = id + 1;
+        nowHp.set(maxHp); // 初始化当前血量为最大血量
     }
 
-    public Player(int id, int nextId, int maxHp, int nowHp, ArrayList<Card> playerCard, int identity, Card weaponsslot, Card column, Card minushorse, Card pushhorse, Character character, boolean isalive) {
+
+    public Player(int id, int nextId, int maxHp, IntegerProperty nowHp, ArrayList<Card> playerCard, int identity, Card weaponsslot, Card column, Card minushorse, Card pushhorse, Character character, boolean isalive) {
         this.id = id;
         this.nextId = nextId;
         this.maxHp = maxHp;
@@ -149,21 +149,29 @@ public class Player {
     public void setMaxHp(int maxHp) {
         this.maxHp = maxHp;
     }
-
     /**
-     * 获取
-     * @return nowHp
+     * 获取当前血量
      */
     public int getNowHp() {
-        return nowHp;
+        return nowHp.get();
     }
 
     /**
-     * 设置
-     * @param nowHp
+     * 设置当前血量
      */
     public void setNowHp(int nowHp) {
-        this.nowHp = nowHp;
+        this.nowHp.set(nowHp);
+        if (nowHp <= 0) {
+            dead = true;  // 设置为死亡状态
+            System.out.println(name + " is dead."); // 输出死亡信息
+        }
+    }
+
+    /**
+     * 获取当前血量的属性
+     */
+    public IntegerProperty nowHpProperty() {
+        return nowHp;
     }
 
     /**

@@ -14,11 +14,12 @@ import java.util.ArrayList;
 public class SanGuoShaApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
+        new Game();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("game-view.fxml"));
         //FXMLLoader fxmlLoader = new FXMLLoader(SanGuoShaApplication.class.getResource("Test.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-       stage.setTitle("Hello!");
-      stage.setScene(scene);
+        stage.setTitle("Hello!");
+        stage.setScene(scene);
         stage.show();
 
 
@@ -37,7 +38,7 @@ public class SanGuoShaApplication extends Application {
     }
 
     public static void main(String[] args) {
-        new Game();
+
         launch();
 //        new Game();
 //        System.out.println("hello java!");
