@@ -10,7 +10,7 @@ public class ZhangFei extends Character {
     public void takeAction(int skillId){
         //咆哮，出杀次数无限制
         if(skillId==1){
-            sha = true;
+            player.setKillNum(10);
         }
     }
 }
