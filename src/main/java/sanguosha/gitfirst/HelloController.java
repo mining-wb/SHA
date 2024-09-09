@@ -44,6 +44,8 @@ public class HelloController {
         gameStage.setScene(scene);
         gameStage.setTitle("三国杀");
         gameStage.setResizable(false);
+        Stage stage = (Stage) toGame.getScene().getWindow();
+        stage.close();
         gameStage.show();
     }
 

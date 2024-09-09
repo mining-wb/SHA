@@ -1,9 +1,12 @@
 package sanguosha.gitfirst;
 
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.geometry.Bounds;
+import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -12,8 +15,12 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class GameView {
+    @FXML
+    private ImageView showCardImage;
     @FXML
     private ImageView backgroundImage;
     @FXML
@@ -104,7 +111,7 @@ public class GameView {
     }
     public void initialize() {
         System.out.println("已进入游戏界面");
-        backgroundImage.setImage(new Image(SanGuoShaApplication.class.getResource("image/background/ol_bg.jpg").toString()));
+        backgroundImage.setImage(new Image(SanGuoShaApplication.class.getResource("images/ol_bg.jpg").toString()));
         palyerImage1.setImage(new Image(SanGuoShaApplication.class.getResource("images/张飞.png").toString()));
         palyerImage2.setImage(new Image(SanGuoShaApplication.class.getResource("images/赵云.png").toString()));
         palyerImage3.setImage(new Image(SanGuoShaApplication.class.getResource("images/关羽.png").toString()));
@@ -120,24 +127,32 @@ public class GameView {
 
         // 创建新的 ImageView 并添加到 playerCard1
         ImageView tmp = new ImageView(new Image(SanGuoShaApplication.class.getResource("images/杀_J_4.png").toString()));
-        ImageView tmp2 = new ImageView(new Image(SanGuoShaApplication.class.getResource("images/杀_J_4.png").toString()));
-        ImageView tmp3 = new ImageView(new Image(SanGuoShaApplication.class.getResource("images/杀_J_4.png").toString()));
-        ImageView tmp4 = new ImageView(new Image(SanGuoShaApplication.class.getResource("images/杀_J_4.png").toString()));
-
-        // 设置图像高度和保持比例
         tmp.setFitHeight(180);
         tmp.setPreserveRatio(true);
-        tmp2.setFitHeight(180);
-        tmp2.setPreserveRatio(true);
-        tmp3.setFitHeight(180);
-        tmp3.setPreserveRatio(true);
-        tmp4.setFitHeight(180);
-        tmp4.setPreserveRatio(true);
-
-        // 直接添加到 playerCard1 的子节点中
         playerCard1.getChildren().add(tmp);
-        playerCard1.getChildren().add(tmp2);
-//        playerCard1.getChildren().add(tmp3);
-//        playerCard1.getChildren().add(tmp4);
+
+        // 创建用于移动的 ImageView
+        ImageView move = new ImageView(tmp.getImage());
+        move.setFitWidth(200);
+        move.setPreserveRatio(true);
+
+        // 获取 move 的初始位置
+        Bounds moveBounds = tmp.localToScene(tmp.getBoundsInLocal());
+        move.setLayoutX(moveBounds.getMinX());
+        move.setLayoutY(moveBounds.getMinY());
+
+        // 将 move 添加到 rootPane
+        rootPane.getChildren().add(move);
+
+        // 获取 showCardImage 在场景中的位置
+        Bounds showCardBounds = showCardImage.localToScene(showCardImage.getBoundsInLocal());
+
+        // 创建平移动画
+        TranslateTransition translateTransition = new TranslateTransition(Duration.seconds(2), move);
+        translateTransition.setFromX(move.getLayoutX());
+        translateTransition.setFromY(move.getLayoutY());
+        translateTransition.setToX(showCardBounds.getMinX() + (showCardBounds.getWidth() / 2) - (move.getFitWidth() / 2)); // 目标 X 坐标
+        translateTransition.setToY(showCardBounds.getMinY() + (showCardBounds.getHeight() / 2) - (move.getFitHeight() / 2)); // 目标 Y 坐标
+        translateTransition.play();
     }
 }

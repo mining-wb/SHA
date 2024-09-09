@@ -78,6 +78,7 @@
                   <Font name="LiSu" size="27.0" />
                </font>
             </Label>
+            <ImageView fx:id="showCardImage" fitHeight="240.0" fitWidth="200.0" layoutX="576.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </AnchorPane>
    </children>
