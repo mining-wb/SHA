@@ -205,40 +205,48 @@ public class GameView {
     public void vertifyTarget(MouseEvent mouseEvent) {
         if(selected)
         {
-
             ImageView imageView = nowImage;
-            // 复制 imageView
             ImageView move = new ImageView(imageView.getImage());
             move.setFitHeight(180);
             move.setPreserveRatio(true);
 
-            // 获取原始位置
+            // 鑾峰彇鍘熷�嬩綅缃�
             Bounds moveBounds = imageView.localToScene(imageView.getBoundsInLocal());
             move.setLayoutX(moveBounds.getMinX());
             move.setLayoutY(moveBounds.getMinY());
 
-            // 将 move 添加到 rootPane
+            // 灏� move 娣诲姞鍒� rootPane
             rootPane.getChildren().add(move);
 
-            // 获取 showCardImage 在场景中的位置
+            // 鑾峰彇 showCardImage 鍦ㄥ満鏅�涓�鐨勪綅缃�
             Bounds showCardBounds = showCardImage.localToScene(showCardImage.getBoundsInLocal());
-
-            // 创建平移动画
+// 鍒涘缓骞崇Щ鍔ㄧ敾
             TranslateTransition translateTransition = new TranslateTransition(Duration.seconds(1), move);
-            translateTransition.setFromX(-playerCard1.getLayoutX()+move.getLayoutX());
-            translateTransition.setFromY(-playerCard1.getLayoutY()+move.getLayoutY());
-            translateTransition.setToX(-playerCard1.getLayoutX()+showCardBounds.getMinX() + (showCardBounds.getWidth() / 2) - (move.getFitWidth() / 2)); // 目标 X 坐标
-            translateTransition.setToY(-playerCard1.getLayoutY()+showCardBounds.getMinY() + (showCardBounds.getHeight() / 2) - (move.getFitHeight() / 2)); // 目标 Y 坐标
 
-            // 在动画开始前调用 doCard 函数
-            //doCard(card, moveBounds); // 传递 card 和 moveBounds
+// 璁剧疆鍒濆�嬩綅缃�
+            translateTransition.setFromX(move.getTranslateX());
+            translateTransition.setFromY(move.getTranslateY());
 
-            // 播放动画
+// 璁剧疆鐩�鏍囦负鍥哄畾鐨勭粷瀵逛綅缃� (X = 554.41552734375, Y = 77.0)
+            translateTransition.setToX(574.41552734375 - move.getLayoutX());
+            translateTransition.setToY(77.0 - move.getLayoutY());
+
+// 鎾�鏀惧姩鐢�
             translateTransition.play();
 
-            // 动画结束后可以选择移除 move
+// 鍦ㄥ姩鐢荤粨鏉熷悗鎵撳嵃鍗＄墖绉诲姩鍚庣殑浣嶇疆淇℃伅
             translateTransition.setOnFinished(e -> {
-                rootPane.getChildren().remove(move);
+                // 鎵撳嵃鍗＄墖鐨� TranslateX 鍜� TranslateY
+                System.out.println("绉诲姩缁撴潫锛屽崱鐗囨渶缁堜綅缃�:");
+                System.out.println("TranslateX: " + move.getTranslateX());
+                System.out.println("TranslateY: " + move.getTranslateY());
+
+                // 浣跨敤 localToScene 鎵撳嵃绉诲姩鍚庡湪鍦烘櫙涓�鐨勭粷瀵逛綅缃�
+                Bounds finalBounds = move.localToScene(move.getBoundsInLocal());
+                System.out.println("缁濆�逛綅缃�: X = " + finalBounds.getMinX() + ", Y = " + finalBounds.getMinY());
+
+                // 鍔ㄧ敾缁撴潫鍚庡彲浠ラ€夋嫨绉婚櫎鍗＄墖
+                rootPane.getChildren().remove(nowImage);
             });
 
             ObservableList<Node> list = playerCard1.getChildren();
