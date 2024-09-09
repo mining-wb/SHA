@@ -1,8 +1,12 @@
 package sanguosha.gitfirst.logic.Sanguosha;
 
 
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import sanguosha.gitfirst.JavaBean.Card;
 import sanguosha.gitfirst.JavaBean.Charactor.Character;
+import sanguosha.gitfirst.SanGuoShaApplication;
 
 import java.util.ArrayList;
 
@@ -41,7 +45,7 @@ public class Player {
 
     private boolean dead;
     private String name;
-
+    private VBox cardsView;
     private int operationID;
     private int currentID;
     private boolean canAdd;
@@ -303,6 +307,22 @@ public class Player {
     }
 
     public void drawCards(int i) {
+    }
+
+    public VBox getCardsView() {
+        return cardsView;
+    }
+
+    public void setCardsView(VBox cardsView) {
+        this.cardsView = cardsView;
+    }
+    public ImageView[] showCards()
+    {
+        ImageView[] imageViews = new ImageView[this.playerCard.size()];
+        for (int i = 0; i < playerCard.size(); i++) {
+            imageViews[i] = playerCard.get(i).getView();
+        }
+        return imageViews;
     }
 }
 
