@@ -7,21 +7,14 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
+<?import javafx.scene.control.ScrollPane?>
 <StackPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="1334.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sanguosha.gitfirst.GameView">
    <children>
       <ImageView fx:id="backgroundImage" fitHeight="750.0" fitWidth="1334.0" pickOnBounds="true" preserveRatio="true" />
-      <AnchorPane fx:id="rootPane" prefHeight="200.0" prefWidth="200.0">
+      <AnchorPane fx:id="rootPane" prefHeight="750.0" prefWidth="1334.0">
          <children>
-            <HBox fx:id="playerCard1" alignment="CENTER_LEFT" layoutX="59.0" layoutY="549.0" maxHeight="180.0" maxWidth="885.0" prefHeight="180.0" prefWidth="813.0" spacing="5.0">
-               <children>
-                  <ImageView fx:id="i1" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="i2" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="i3" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="i4" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="i5" fitHeight="180.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
-            </HBox>
-            <HBox fx:id="skillBox" alignment="CENTER" layoutX="800.0" layoutY="615.0" prefHeight="47.0" prefWidth="84.0" spacing="5.0" />
+            <HBox fx:id="playerCard1" alignment="CENTER_LEFT" layoutX="10.0" layoutY="549.0" maxHeight="180.0" maxWidth="885.0" prefHeight="180.0" spacing="5.0" />
+             <HBox fx:id="skillBox" alignment="CENTER" layoutX="800.0" layoutY="615.0" prefHeight="47.0" prefWidth="84.0" spacing="5.0" />
             <Label fx:id="tipLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="59.0" layoutY="486.0" lineSpacing="1.0" text="出牌阶段，请选择一张牌" textAlignment="CENTER">
                <font>
                   <Font name="LiSu" size="18.0" />
@@ -78,7 +71,7 @@
                   <Font name="LiSu" size="27.0" />
                </font>
             </Label>
-            <ImageView fx:id="showCardImage" fitHeight="240.0" fitWidth="200.0" layoutX="576.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="showCardImage" fitHeight="180.0" fitWidth="150.0" layoutX="576.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </AnchorPane>
    </children>
