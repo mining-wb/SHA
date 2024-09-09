@@ -135,9 +135,9 @@ public class Game {
     public static void initializeCardList() {
         for (int i = 0; i < 10; i++) {
             // 初始化牌堆逻辑没有写
-            cardList.add();
-            cardList.add();
-            cardList.add();
+//            cardList.add();
+//            cardList.add();
+//            cardList.add();
         }
         shuffleCardList();
     }

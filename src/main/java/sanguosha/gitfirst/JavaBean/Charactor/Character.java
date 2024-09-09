@@ -14,7 +14,6 @@ import java.util.ArrayList;
 
 public class Character {
     public Player player;//玩家
-    public int skillId;//技能id,决定发动哪个技能
 
     public int getHp() {
         return Hp;
@@ -46,7 +45,7 @@ public class Character {
     }
 
     //技能(武将发动技能函数)
-    public void takeAction(int sid) {
+    public void takeAction(int killId) {
 
     }
 }
