@@ -14,10 +14,10 @@ public  class Card {
      */
     private boolean color;
     private boolean hasTarget;
-    private int rank;
+    private String rank;
     private String type;
 
-    public Card(String name, boolean hasTarget, int rank, String type) {
+    public Card(String name, boolean hasTarget, String rank, String type) {
         this.name = name;
 
         this.hasTarget = hasTarget;
