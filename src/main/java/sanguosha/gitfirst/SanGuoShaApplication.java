@@ -4,9 +4,12 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import sanguosha.gitfirst.JavaBean.Card;
+import sanguosha.gitfirst.logic.Sanguosha.Game;
 import sanguosha.gitfirst.logic.Sanguosha.Player;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class SanGuoShaApplication extends Application {
     @Override
@@ -17,6 +20,8 @@ public class SanGuoShaApplication extends Application {
        stage.setTitle("Hello!");
       stage.setScene(scene);
         stage.show();
+
+
 //        AnchorPane anchorPane = new AnchorPane();
 //        Scene scene = new Scene(anchorPane,500,500);
 //        VisualCard card = new VisualCard();
@@ -32,6 +37,14 @@ public class SanGuoShaApplication extends Application {
     }
 
     public static void main(String[] args) {
+        new Game();
         launch();
+//        new Game();
+//        System.out.println("hello java!");
+//        ArrayList<Card> list= Game.getCardList();
+//        System.out.println(list.size());
+//        for (Card card : list) {
+//            System.out.println(card.getPath());
+//        }
     }
 }

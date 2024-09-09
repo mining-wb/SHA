@@ -15,7 +15,7 @@ public class LosePhase extends Phase{
             //弃牌
                         for (int i = 0; i < rejectNum; i++)
             {
-                Card card = tmp.getPlayerCard().get();//i牌被弃掉（需要选择点击事件提供弃掉的牌）
+                Card card = tmp.getPlayerCard().get(1);//i牌被弃掉（需要选择点击事件提供弃掉的牌）
                 Game.discardCard(tmp, card, tmp.getPlayerCard(), true);
             }
 

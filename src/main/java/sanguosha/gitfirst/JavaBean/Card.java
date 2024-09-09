@@ -14,10 +14,10 @@ public  class Card {
      */
     private boolean color;
     private boolean hasTarget;
-    private String rank;
+    private int rank;
     private String type;
 
-    public Card(String name, boolean hasTarget, String rank, String type) {
+    public Card(String name, boolean hasTarget, int rank, String type) {
         this.name = name;
 
         this.hasTarget = hasTarget;
@@ -34,10 +34,11 @@ public  class Card {
     {
         String ans = new String("images/");
         ans = ans + name;
-        ans = ans + "_";
-        ans = ans + rank;
-        ans = ans + "_";
+        ans = ans + " ";
         ans = ans + type;
+        ans = ans + " ";
+        ans = ans + rank;
+        ans = ans + ".png";
         return ans;
     }
 

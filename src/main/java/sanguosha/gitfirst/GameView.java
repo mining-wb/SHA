@@ -23,10 +23,12 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import sanguosha.gitfirst.JavaBean.Card;
+import sanguosha.gitfirst.logic.Sanguosha.Game;
 
 import java.util.ArrayList;
 
 public class GameView {
+    // 以下为FXML注入的UI控件
     @FXML
     private ScrollPane scrollPane;
     @FXML
@@ -69,9 +71,12 @@ public class GameView {
     private StackPane vertify;
     @FXML
     private Label vertifyLabel;
+
+    // 以下为状态标志和相关变量
     private boolean selected;
     private Card selectedCard;
     private ImageView nowImage;
+
     @FXML
     void closeInfo1(MouseEvent event) {
         info1.setVisible(false);
@@ -98,11 +103,11 @@ public class GameView {
     }
 
     @FXML
-     void showInfo3(MouseEvent event) {
+    void showInfo3(MouseEvent event) {
         info3.setVisible(true);
     }
 
-
+    // 添加监听器
     public void addListener() {
         playerCard1.getChildren().addListener(new ListChangeListener<Node>() {
             @Override
@@ -125,14 +130,27 @@ public class GameView {
                         playerCard1.requestLayout(); // 请求重新布局
                     });
                 }
+                else
+                {
+                    Platform.runLater(() -> {
+                        for (int i = 0; i < views.size(); i++) {
+                           views.get(i).setTranslateX(0);
+                        }
+                        rootPane.setPrefWidth(1334);
+                        rootPane.requestLayout();
+                        playerCard1.requestLayout(); // 请求重新布局
+                    });
+                }
+
             }
         });
     }
 
+    // 添加卡牌到界面
     public void addCard(Card card) {
         String path = card.getPath();
-        // 临时创建一个照片
-        path = "images/杀_J_4.png";
+        System.out.println(path);
+        // 临时创建一个图像
         ImageView imageView = new ImageView(new Image(SanGuoShaApplication.class.getResource(path).toString()));
         imageView.setPreserveRatio(true);
         imageView.setFitHeight(180);
@@ -145,8 +163,7 @@ public class GameView {
             selectedCard = card;
             ObservableList<Node> list = playerCard1.getChildren();
             for (Node node : list) {
-                if(node!=imageView)
-                {
+                if(node!=imageView) {
                     node.setOpacity(0.6);
                 }
             }
@@ -154,18 +171,15 @@ public class GameView {
             imageView.setOpacity(1);
             vertify.setOpacity(1);
             selected = true;
-
         });
     }
 
-    public void doCard(Card card, Bounds moveBounds) {
-
-    }
+    // 初始化界面
     public void initialize() {
         vertify.setOpacity(0.6);
         showCardImage.setImage(new Image(SanGuoShaApplication.class.getResource("images/杀_J_4.png").toString()));
         rootPane.setMaxWidth(1334);
-         System.out.println("已进入游戏界面");
+        System.out.println("已进入游戏界面");
         backgroundImage.setImage(new Image(SanGuoShaApplication.class.getResource("images/ol_bg.jpg").toString()));
         palyerImage1.setImage(new Image(SanGuoShaApplication.class.getResource("images/张飞.png").toString()));
         palyerImage2.setImage(new Image(SanGuoShaApplication.class.getResource("images/赵云.png").toString()));
@@ -181,8 +195,8 @@ public class GameView {
         root.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.A) {
                 // 触发 addCard 方法
-                Card card = new Card("sha", true, "12", "diamond"); // 创建一个新的 Card 对象
-                addCard(card); // 调用 addCard 方法
+                Game.getCard(Game.getPlayerArr()[1], Game.getPlayerArr()[1].getPlayerCard(), 1);
+                addCard(Game.getPlayerArr()[1].getPlayerCard().get(Game.getPlayerArr()[1].getPlayerCard().size() - 1)); // 调用 addCard 方法
             }
         });
 
@@ -203,50 +217,50 @@ public class GameView {
      * @param mouseEvent
      */
     public void vertifyTarget(MouseEvent mouseEvent) {
-        if(selected)
-        {
+        if(selected) {
             ImageView imageView = nowImage;
             ImageView move = new ImageView(imageView.getImage());
             move.setFitHeight(180);
             move.setPreserveRatio(true);
 
-            // 鑾峰彇鍘熷�嬩綅缃�
+            // 获取初始位置
             Bounds moveBounds = imageView.localToScene(imageView.getBoundsInLocal());
             move.setLayoutX(moveBounds.getMinX());
             move.setLayoutY(moveBounds.getMinY());
 
-            // 灏� move 娣诲姞鍒� rootPane
+            // 将 move 添加到 rootPane
             rootPane.getChildren().add(move);
 
-            // 鑾峰彇 showCardImage 鍦ㄥ満鏅�涓�鐨勪綅缃�
+            // 获取 showCardImage 在场景中的位置
             Bounds showCardBounds = showCardImage.localToScene(showCardImage.getBoundsInLocal());
-// 鍒涘缓骞崇Щ鍔ㄧ敾
+
+            // 创建平移动画
             TranslateTransition translateTransition = new TranslateTransition(Duration.seconds(1), move);
 
-// 璁剧疆鍒濆�嬩綅缃�
+            // 设置初始位置
             translateTransition.setFromX(move.getTranslateX());
             translateTransition.setFromY(move.getTranslateY());
 
-// 璁剧疆鐩�鏍囦负鍥哄畾鐨勭粷瀵逛綅缃� (X = 554.41552734375, Y = 77.0)
+            // 设置目标位置为固定位置 (X = 554.41552734375, Y = 77.0)
             translateTransition.setToX(574.41552734375 - move.getLayoutX());
             translateTransition.setToY(77.0 - move.getLayoutY());
 
-// 鎾�鏀惧姩鐢�
+            // 动画结束后可以选择移除卡牌
+            playerCard1.getChildren().remove(nowImage);
+            // 播放动画
             translateTransition.play();
 
-// 鍦ㄥ姩鐢荤粨鏉熷悗鎵撳嵃鍗＄墖绉诲姩鍚庣殑浣嶇疆淇℃伅
+            // 动画结束后打印卡牌移动后的位置信息
             translateTransition.setOnFinished(e -> {
-                // 鎵撳嵃鍗＄墖鐨� TranslateX 鍜� TranslateY
-                System.out.println("绉诲姩缁撴潫锛屽崱鐗囨渶缁堜綅缃�:");
+                // 打印卡牌的 TranslateX 和 TranslateY
+                System.out.println("移动结束，卡牌最终位置:");
                 System.out.println("TranslateX: " + move.getTranslateX());
                 System.out.println("TranslateY: " + move.getTranslateY());
 
-                // 浣跨敤 localToScene 鎵撳嵃绉诲姩鍚庡湪鍦烘櫙涓�鐨勭粷瀵逛綅缃�
+                // 使用 localToScene 打印移动后在场景中的绝对位置
                 Bounds finalBounds = move.localToScene(move.getBoundsInLocal());
-                System.out.println("缁濆�逛綅缃�: X = " + finalBounds.getMinX() + ", Y = " + finalBounds.getMinY());
+                System.out.println("最终位置: X = " + finalBounds.getMinX() + ", Y = " + finalBounds.getMinY());
 
-                // 鍔ㄧ敾缁撴潫鍚庡彲浠ラ€夋嫨绉婚櫎鍗＄墖
-                rootPane.getChildren().remove(nowImage);
             });
 
             ObservableList<Node> list = playerCard1.getChildren();

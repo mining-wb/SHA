@@ -53,7 +53,7 @@ public class Player {
     private int maxHp; // 血量上限
     private int nowHp; // 当前血量与手牌上限
     private Phases phases;
-    private ArrayList<Card> playerCard; // 手牌
+    private ArrayList<Card> playerCard = new ArrayList<>(); // 手牌
     int identity; // 身份
     private Card weaponsslot; // 武器栏
     private  Card column; // 防具栏
