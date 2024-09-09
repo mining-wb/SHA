@@ -24,6 +24,8 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import sanguosha.gitfirst.JavaBean.Card;
 
+import java.util.ArrayList;
+
 public class GameView {
     @FXML
     private ScrollPane scrollPane;
@@ -67,7 +69,9 @@ public class GameView {
     private StackPane vertify;
     @FXML
     private Label vertifyLabel;
-
+    private boolean selected;
+    private Card selectedCard;
+    private ImageView nowImage;
     @FXML
     void closeInfo1(MouseEvent event) {
         info1.setVisible(false);
@@ -94,9 +98,10 @@ public class GameView {
     }
 
     @FXML
-    void showInfo3(MouseEvent event) {
+     void showInfo3(MouseEvent event) {
         info3.setVisible(true);
     }
+
 
     public void addListener() {
         playerCard1.getChildren().addListener(new ListChangeListener<Node>() {
@@ -137,6 +142,71 @@ public class GameView {
 
         // 为 imageView 添加鼠标点击事件
         imageView.setOnMouseClicked(event -> {
+            selectedCard = card;
+            ObservableList<Node> list = playerCard1.getChildren();
+            for (Node node : list) {
+                if(node!=imageView)
+                {
+                    node.setOpacity(0.6);
+                }
+            }
+            nowImage  = imageView;
+            imageView.setOpacity(1);
+            vertify.setOpacity(1);
+            selected = true;
+
+        });
+    }
+
+    public void doCard(Card card, Bounds moveBounds) {
+
+    }
+    public void initialize() {
+        vertify.setOpacity(0.6);
+        showCardImage.setImage(new Image(SanGuoShaApplication.class.getResource("images/杀_J_4.png").toString()));
+        rootPane.setMaxWidth(1334);
+         System.out.println("已进入游戏界面");
+        backgroundImage.setImage(new Image(SanGuoShaApplication.class.getResource("images/ol_bg.jpg").toString()));
+        palyerImage1.setImage(new Image(SanGuoShaApplication.class.getResource("images/张飞.png").toString()));
+        palyerImage2.setImage(new Image(SanGuoShaApplication.class.getResource("images/赵云.png").toString()));
+        palyerImage3.setImage(new Image(SanGuoShaApplication.class.getResource("images/关羽.png").toString()));
+
+        // 添加监听器
+        addListener();
+
+        // 确保 rootPane 可以接收键盘事件
+        rootPane.setFocusTraversable(true);
+
+        // 添加键盘事件监听器
+        root.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.A) {
+                // 触发 addCard 方法
+                Card card = new Card("sha", true, "12", "diamond"); // 创建一个新的 Card 对象
+                addCard(card); // 调用 addCard 方法
+            }
+        });
+
+        // 请求焦点
+        rootPane.requestFocus();
+    }
+
+    /**
+     * 玩家按下取消回合后触发的方法
+     * @param mouseEvent 鼠标事件，可以不管
+     */
+    public void nextPlayer(MouseEvent mouseEvent) {
+
+    }
+
+    /**
+     * 玩家确认手牌的使用对象后发生的方法
+     * @param mouseEvent
+     */
+    public void vertifyTarget(MouseEvent mouseEvent) {
+        if(selected)
+        {
+
+            ImageView imageView = nowImage;
             // 复制 imageView
             ImageView move = new ImageView(imageView.getImage());
             move.setFitHeight(180);
@@ -161,7 +231,7 @@ public class GameView {
             translateTransition.setToY(-playerCard1.getLayoutY()+showCardBounds.getMinY() + (showCardBounds.getHeight() / 2) - (move.getFitHeight() / 2)); // 目标 Y 坐标
 
             // 在动画开始前调用 doCard 函数
-            doCard(card, moveBounds); // 传递 card 和 moveBounds
+            //doCard(card, moveBounds); // 传递 card 和 moveBounds
 
             // 播放动画
             translateTransition.play();
@@ -170,52 +240,15 @@ public class GameView {
             translateTransition.setOnFinished(e -> {
                 rootPane.getChildren().remove(move);
             });
-        });
-    }
 
-    public void doCard(Card card, Bounds moveBounds) {
-
-    }
-    public void initialize() {
-        showCardImage.setImage(new Image(SanGuoShaApplication.class.getResource("images/杀_J_4.png").toString()));
-        rootPane.setMaxWidth(1334);
-         System.out.println("已进入游戏界面");
-        backgroundImage.setImage(new Image(SanGuoShaApplication.class.getResource("images/ol_bg.jpg").toString()));
-        palyerImage1.setImage(new Image(SanGuoShaApplication.class.getResource("images/张飞.png").toString()));
-        palyerImage2.setImage(new Image(SanGuoShaApplication.class.getResource("images/赵云.png").toString()));
-        palyerImage3.setImage(new Image(SanGuoShaApplication.class.getResource("images/关羽.png").toString()));
-
-        // 添加监听器
-        addListener();
-
-        // 确保 rootPane 可以接收键盘事件
-        rootPane.setFocusTraversable(true);
-
-        // 添加键盘事件监听器
-        root.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.A) {
-                // 触发 addCard 方法
-                Card card = new Card("sha", true, 12, "diamond"); // 创建一个新的 Card 对象
-                addCard(card); // 调用 addCard 方法
+            ObservableList<Node> list = playerCard1.getChildren();
+            for (Node node : list) {
+                node.setOpacity(1);
             }
-        });
-
-        // 请求焦点
-        rootPane.requestFocus();
-    }
-
-    /**
-     * 玩家按下取消回合后触发的方法
-     * @param mouseEvent 鼠标事件，可以不管
-     */
-    public void nextPlayer(MouseEvent mouseEvent) {
-
-    }
-
-    /**
-     * 玩家确认手牌的使用对象后发生的方法
-     * @param mouseEvent
-     */
-    public void vertifyTarget(MouseEvent mouseEvent) {
+            selected = false;
+            selectedCard = null;
+            nowImage = null;
+            vertify.setOpacity(0.6);
+        }
     }
 }
