@@ -17,9 +17,9 @@ public  class Card {
     private int rank;
     private String type;
 
-    public Card(String name, boolean color, boolean hasTarget, int rank, String type) {
+    public Card(String name, boolean hasTarget, int rank, String type) {
         this.name = name;
-        this.color = color;
+
         this.hasTarget = hasTarget;
         this.rank = rank;
         this.type = type;

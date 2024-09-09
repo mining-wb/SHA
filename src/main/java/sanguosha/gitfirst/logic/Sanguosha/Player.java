@@ -7,6 +7,7 @@ import javafx.scene.layout.VBox;
 import sanguosha.gitfirst.JavaBean.Card;
 import sanguosha.gitfirst.JavaBean.Charactor.Character;
 import sanguosha.gitfirst.SanGuoShaApplication;
+import sanguosha.gitfirst.logic.Phases.Phases;
 
 import java.util.ArrayList;
 
@@ -44,13 +45,14 @@ public class Player {
     private String name;
     private VBox cardsView;
     private int operationID;
-    private int currentID;
+    private int currentID;//当前阶段id
     private boolean canAdd;
     private boolean canDo;
     private int id; // 自己的id
     private int nextId; // 下一位玩家id
     private int maxHp; // 血量上限
     private int nowHp; // 当前血量与手牌上限
+    private Phases phases;
     private ArrayList<Card> playerCard; // 手牌
     int identity; // 身份
     private Card weaponsslot; // 武器栏
@@ -296,9 +298,6 @@ public class Player {
         return "Player{id = " + id + ", nextId = " + nextId + ", maxHp = " + maxHp + ", nowHp = " + nowHp + ", playerCard = " + playerCard + ", identity = " + identity + ", weaponsslot = " + weaponsslot + ", column = " + column + ", minushorse = " + minushorse + ", pushhorse = " + pushhorse + ", character = " + character + ", isalive = " + isalive + "}";
     }
 
-    public Player getPhases() {
-        return Player.this;
-    }
 
     public void recoverHP() {
     }
@@ -328,6 +327,13 @@ public class Player {
 
     public void setKillNum(int killNum) {
         this.killNum = killNum;
+    }
+
+    public Phases getPhases() {
+        return phases;
+    }
+    public Player getPlayer() {
+        return Player.this;
     }
 }
 

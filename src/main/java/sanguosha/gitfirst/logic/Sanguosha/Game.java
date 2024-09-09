@@ -79,7 +79,7 @@ public class Game {
 
         // 3.武将随机分配
         // Collections.addAll(characterList, new caocao()......);
-        Collections.addAll(characterList, new GuanYu(), new HuangGai(), new ZhangFei(), new ZhenJi()) ;
+//        Collections.addAll(characterList, new GuanYu(), new HuangGai(), new ZhangFei(), new ZhenJi()) ;
         // System.out.println(characterList.size());
 
         // rememberList -> 记录已经被分配的武将

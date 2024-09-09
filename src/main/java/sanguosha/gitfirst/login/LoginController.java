@@ -1,13 +1,17 @@
 package sanguosha.gitfirst.login;
 
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import sanguosha.gitfirst.GameView;
 import sanguosha.gitfirst.SanGuoShaApplication;
+
+import java.io.IOException;
 
 public class LoginController {
 
@@ -24,7 +28,28 @@ public class LoginController {
         String password = passwordField.getText();
         if (DatabaseUtils.login(username, password)) {
             showAlert("Login Successful");
-            openMainAppWindow();  // 打开主应用界面
+//            openMainAppWindow();  // 打开主应用界面
+
+            FXMLLoader fxmlLoader = new FXMLLoader(SanGuoShaApplication.class.getResource("game-view.fxml"));
+            Parent root = null;
+            try {
+                root = fxmlLoader.load();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            GameView gameView = fxmlLoader.getController();
+
+            // 确保 gameView 不为 null
+
+            gameView.addListener();
+
+
+            Scene scene = new Scene(root,1334,750);
+            Stage gameStage = new Stage();
+            gameStage.setScene(scene);
+            gameStage.setTitle("三国杀");
+            gameStage.setResizable(false);
+             gameStage.show();
 
         } else {
             showAlert("Login Failed");

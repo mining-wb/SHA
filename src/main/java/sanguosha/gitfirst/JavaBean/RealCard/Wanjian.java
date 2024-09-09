@@ -15,7 +15,7 @@ public class Wanjian extends Card {
         for(Player thePlayer : Game.getPlayerArr()) {
             if(thePlayer.getId()!=user.getId()){//除本人外
                 if (thePlayer != null && !thePlayer.isDead()) {
-                    thePlayer.getPhases().setCurrentID(1); // 将要受到伤害
+                    thePlayer.getPlayer().setCurrentID(1); // 将要受到伤害
                 }
             }
         }

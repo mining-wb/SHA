@@ -13,7 +13,7 @@ public class Sha extends Card {
             System.out.println(user.getName() + " 对 " + target.getName() + " 使用了【" + getName());
         }
 
-        target.getPhases().setCurrentID(1); // 将要受到伤害(改变状态/阶段)
+        target.getPlayer().setCurrentID(1); // 将要受到伤害(改变状态/阶段)
 
         //如：0:正常状态  1：将要受伤害  2：受到伤害  3：受到治疗  4：死亡
     }

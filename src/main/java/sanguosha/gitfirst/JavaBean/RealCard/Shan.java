@@ -10,7 +10,7 @@ public class Shan extends Card {
     }
 
     public void use(Player user){
-        user.getPhases().setCurrentID(1);
+        user.getPlayer().setCurrentID(1);
     }
 
 }

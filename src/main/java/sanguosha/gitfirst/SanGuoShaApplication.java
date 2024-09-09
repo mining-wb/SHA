@@ -4,18 +4,19 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import sanguosha.gitfirst.logic.Sanguosha.Player;
 
 import java.io.IOException;
 
 public class SanGuoShaApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(SanGuoShaApplication.class.getResource("hello-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("game-view.fxml"));
+        //FXMLLoader fxmlLoader = new FXMLLoader(SanGuoShaApplication.class.getResource("Test.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("Hello!");
-        stage.setScene(scene);
+       stage.setTitle("Hello!");
+      stage.setScene(scene);
         stage.show();
-//
 //        AnchorPane anchorPane = new AnchorPane();
 //        Scene scene = new Scene(anchorPane,500,500);
 //        VisualCard card = new VisualCard();
@@ -25,6 +26,9 @@ public class SanGuoShaApplication extends Application {
 //        anchorPane.getChildren().add(canvas);
 //        stage.setScene(scene);
 //        stage.show();
+       // Player p1 = new Player();
+     //   p1.getPhases().StartPhases(p1);
+
     }
 
     public static void main(String[] args) {

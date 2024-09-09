@@ -195,7 +195,7 @@ public class GameView {
         root.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.A) {
                 // 触发 addCard 方法
-                Card card = new Card("sha", true, true, 12, "diamond"); // 创建一个新的 Card 对象
+                Card card = new Card("sha", true, 12, "diamond"); // 创建一个新的 Card 对象
                 addCard(card); // 调用 addCard 方法
             }
         });
